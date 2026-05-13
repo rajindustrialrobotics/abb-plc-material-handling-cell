@@ -1,0 +1,204 @@
+============================================================
+ABB ROBOT TARGET CONFIGURATION
+INDUSTRIAL MATERIAL HANDLING CELL
+============================================================
+
+------------------------------------------------------------
+ROBOT MODEL
+------------------------------------------------------------
+
+Robot Type          : ABB IRB 120 / IRB 140
+Simulation Software : ABB RobotStudio
+Programming Language: RAPID
+Application Type    : Pick-and-Place Automation
+
+------------------------------------------------------------
+TARGET 1 — HomePos
+------------------------------------------------------------
+
+Target Name     : HomePos
+
+Position X      : 500 mm
+Position Y      : 0 mm
+Position Z      : 600 mm
+
+Orientation     : [0.707,0,0.707,0]
+
+Purpose:
+Safe standby position used before and after
+robot operation cycle.
+
+Industrial Function:
+- Safe robot waiting position
+- Collision avoidance
+- Start position reference
+- End cycle reference
+
+------------------------------------------------------------
+TARGET 2 — PickPos
+------------------------------------------------------------
+
+Target Name     : PickPos
+
+Position X      : 700 mm
+Position Y      : 0 mm
+Position Z      : 250 mm
+
+Orientation     : [0.707,0,0.707,0]
+
+Purpose:
+Robot pickup position above conveyor pickup area.
+
+Industrial Function:
+- Box pickup location
+- Conveyor interaction point
+- Material acquisition position
+
+------------------------------------------------------------
+TARGET 3 — PlacePos
+------------------------------------------------------------
+
+Target Name     : PlacePos
+
+Position X      : 300 mm
+Position Y      : 400 mm
+Position Z      : 250 mm
+
+Orientation     : [0.707,0,0.707,0]
+
+Purpose:
+Robot placement position for output material handling.
+
+Industrial Function:
+- Product drop-off location
+- Output transfer area
+- Material placement station
+
+------------------------------------------------------------
+ROBOT MOTION TYPES
+------------------------------------------------------------
+
+MoveJ:
+Joint-interpolated robot movement used for:
+- Fast positioning
+- Home return movement
+- Long travel movement
+
+MoveL:
+Linear robot movement used for:
+- Precision pickup
+- Precision placement
+- Controlled handling operation
+
+------------------------------------------------------------
+ROBOT SPEED CONFIGURATION
+------------------------------------------------------------
+
+v100:
+Used for non-critical positioning movement.
+
+v50:
+Used for precision pick-and-place operations.
+
+------------------------------------------------------------
+ZONE DATA CONFIGURATION
+------------------------------------------------------------
+
+z50:
+Blended movement for fast transitions.
+
+z10:
+Fine precision movement near pickup locations.
+
+------------------------------------------------------------
+TOOL CONFIGURATION
+------------------------------------------------------------
+
+Tool Name      : tool0
+Tool Type      : Simulated Vacuum Gripper
+Application    : Box Handling
+
+------------------------------------------------------------
+WORK OBJECT CONFIGURATION
+------------------------------------------------------------
+
+Work Object    : wobj0
+
+Purpose:
+Defines robot coordinate system for
+material handling workspace.
+
+------------------------------------------------------------
+PLC-ROBOT HANDSHAKE SIGNALS
+------------------------------------------------------------
+
+PLC Signal     : ROBOT_START
+Robot Input    : DI_1
+
+Purpose:
+Initiates robot cycle operation.
+
+------------------------------------------------------------
+
+Robot Output   : DO_BUSY
+PLC Input      : ROBOT_BUSY
+
+Purpose:
+Indicates robot actively executing cycle.
+
+------------------------------------------------------------
+
+Robot Output   : DO_DONE
+PLC Input      : ROBOT_DONE
+
+Purpose:
+Indicates robot cycle completed successfully.
+
+------------------------------------------------------------
+ROBOT OPERATION SEQUENCE
+------------------------------------------------------------
+
+1. Wait for PLC Start Command
+2. Activate Robot Busy Signal
+3. Move to Home Position
+4. Move to Pickup Position
+5. Simulate Box Pickup
+6. Move to Placement Position
+7. Simulate Box Placement
+8. Return to Home Position
+9. Activate Cycle Complete Signal
+10. Reset Handshake Signals
+11. Wait for Next Cycle
+
+------------------------------------------------------------
+INDUSTRIAL ENGINEERING CONCEPTS
+------------------------------------------------------------
+
+This robot program demonstrates:
+
+- Industrial robotic automation
+- PLC-robot communication
+- Pick-and-place sequencing
+- Material handling automation
+- RAPID programming
+- Industrial handshake logic
+- Robotic motion planning
+- Automated manufacturing workflow
+
+------------------------------------------------------------
+INDUSTRIAL APPLICATIONS
+------------------------------------------------------------
+
+This robotic architecture is commonly used in:
+
+- Packaging systems
+- Warehouse automation
+- Automotive manufacturing
+- Logistics handling
+- Smart manufacturing
+- Industry 4.0 systems
+- Automated sorting lines
+
+============================================================
+END OF ROBOT TARGET DOCUMENTATION
+============================================================
