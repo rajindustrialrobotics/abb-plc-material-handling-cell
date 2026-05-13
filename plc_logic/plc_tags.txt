@@ -1,0 +1,169 @@
+============================================================
+SIEMENS S7-1200 PLC TAG TABLE
+ABB ROBOT MATERIAL HANDLING AUTOMATION CELL
+============================================================
+
+------------------------------------------------------------
+DIGITAL INPUTS
+------------------------------------------------------------
+
+Tag Name       : START_PB
+Address        : I0.0
+Data Type      : Bool
+Description    : System Start Pushbutton
+Function       : Starts automatic system operation
+
+------------------------------------------------------------
+
+Tag Name       : STOP_PB
+Address        : I0.1
+Data Type      : Bool
+Description    : System Stop Pushbutton
+Function       : Stops automation system
+
+------------------------------------------------------------
+
+Tag Name       : BOX_SENSOR
+Address        : I0.2
+Data Type      : Bool
+Description    : Photoelectric Box Detection Sensor
+Function       : Detects box at pickup station
+
+------------------------------------------------------------
+
+Tag Name       : AUTO_MODE
+Address        : I0.3
+Data Type      : Bool
+Description    : Automatic Mode Selector
+Function       : Enables automatic operation mode
+
+------------------------------------------------------------
+
+Tag Name       : ROBOT_BUSY
+Address        : I0.4
+Data Type      : Bool
+Description    : Robot Busy Feedback Signal
+Function       : Indicates robot currently executing cycle
+
+------------------------------------------------------------
+
+Tag Name       : ROBOT_DONE
+Address        : I0.5
+Data Type      : Bool
+Description    : Robot Cycle Complete Signal
+Function       : Indicates robot operation completed
+
+------------------------------------------------------------
+DIGITAL OUTPUTS
+------------------------------------------------------------
+
+Tag Name       : CONVEYOR_MOTOR
+Address        : Q0.0
+Data Type      : Bool
+Description    : Conveyor Motor Output
+Function       : Controls conveyor operation
+
+------------------------------------------------------------
+
+Tag Name       : ROBOT_START
+Address        : Q0.1
+Data Type      : Bool
+Description    : Robot Start Command
+Function       : Starts ABB robot pick-and-place cycle
+
+------------------------------------------------------------
+
+Tag Name       : ALARM_LAMP
+Address        : Q0.2
+Data Type      : Bool
+Description    : Alarm Lamp Output
+Function       : Indicates fault or timeout condition
+
+------------------------------------------------------------
+INTERNAL MEMORY TAGS
+------------------------------------------------------------
+
+Tag Name       : SYSTEM_RUN
+Address        : M0.0
+Data Type      : Bool
+Description    : System Run Memory Bit
+Function       : Maintains automation running condition
+
+------------------------------------------------------------
+
+Tag Name       : PICK_REQUEST
+Address        : M0.1
+Data Type      : Bool
+Description    : Robot Pick Request Bit
+Function       : Requests robot pickup operation
+
+------------------------------------------------------------
+
+Tag Name       : PICK_COMPLETE
+Address        : M0.2
+Data Type      : Bool
+Description    : Pick Completion Memory Bit
+Function       : Indicates pick-and-place sequence completed
+
+------------------------------------------------------------
+TIMER TAGS
+------------------------------------------------------------
+
+Tag Name       : ROBOT_TIMEOUT_TIMER
+Timer Type     : TON
+Preset Value   : 10 Seconds
+Description    : Robot Timeout Supervision Timer
+Function       : Detects abnormal robot cycle duration
+
+------------------------------------------------------------
+PLC TO ROBOT HANDSHAKE SIGNALS
+------------------------------------------------------------
+
+PLC Signal     : ROBOT_START
+Robot Signal   : DI_1
+Purpose        : Robot Start Command
+
+------------------------------------------------------------
+
+PLC Signal     : ROBOT_BUSY
+Robot Signal   : DO_BUSY
+Purpose        : Robot Busy Feedback
+
+------------------------------------------------------------
+
+PLC Signal     : ROBOT_DONE
+Robot Signal   : DO_DONE
+Purpose        : Robot Cycle Complete Feedback
+
+------------------------------------------------------------
+COMMUNICATION CONFIGURATION
+------------------------------------------------------------
+
+Communication Protocol : PROFINET
+PLC Device             : Siemens S7-1200
+Robot Interface        : ABB RobotStudio
+HMI Interface          : Siemens KTP400
+Simulation Software    : Factory I/O
+
+------------------------------------------------------------
+AUTOMATION SEQUENCE SUMMARY
+------------------------------------------------------------
+
+1. Operator presses START_PB
+2. SYSTEM_RUN becomes TRUE
+3. Conveyor motor starts
+4. Box moves toward pickup station
+5. BOX_SENSOR detects object
+6. Conveyor stops
+7. PICK_REQUEST becomes TRUE
+8. PLC sends ROBOT_START
+9. Robot sets ROBOT_BUSY
+10. Robot performs pick-and-place
+11. Robot sets ROBOT_DONE
+12. PLC resets PICK_REQUEST
+13. Conveyor restarts
+14. Automation cycle repeats
+
+============================================================
+END OF PLC TAG DOCUMENTATION
+============================================================
